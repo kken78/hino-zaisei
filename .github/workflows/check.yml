@@ -5,6 +5,7 @@
 # hino-town-docs からは、台帳 data/sources.tsv と構造化の層 data/struct/（補正予算・決算・財政指標。DESIGN.md ADR-4）を読む。
 # CI はリポジトリごとに commit を1つだけ取り出すので、lock の同じリポジトリのファイルは同じ commit にそろえる。
 # あわせて、hino-portal の shared/ の検査（共通の部品、文字の大きさ、幅 360px と 1024px での実寸）を走らせる。
+# 更新情報の行（updates.tsv）の形も、hino-portal の tools/updates.py --lint で確かめる。
 name: check
 
 on:
@@ -99,6 +100,11 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/kken78/hino-portal.git /tmp/hino-portal
           python3 /tmp/hino-portal/shared/check.py --fonts --hyoki index.html
+
+      # 更新情報の行の書き方は hino-portal DESIGN.md 2.6
+      - name: 更新情報の行（updates.tsv）の形（hino-portal の tools/updates.py --lint）
+        working-directory: hino-zaisei
+        run: python3 /tmp/hino-portal/tools/updates.py --lint updates.tsv
 
       - uses: actions/setup-node@v7
         with:

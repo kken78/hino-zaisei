@@ -19,6 +19,7 @@ https://kken78.github.io/hino-zaisei/
 | `data.js` | 材料から作る画面用のファイル。直接編集しない |
 | `tools/build_data.py` | 材料を検算して `data.js` を作る（標準ライブラリのみ） |
 | `og.png`・`assets/og.svg` | OGP 画像（1200×630）と、その編集元 |
+| `updates.tsv` | ポータルのトップの「更新情報」に出す行（hino-portal DESIGN.md 2.6） |
 | `tools/watch.py`・`data/watch.tsv` | 町の予算のページの巡回（下の「町のページの巡回」）と、使っている原典12件（各年度の当初予算の概要・附表）の URL・bytes・sha256 |
 
 附表の材料はこのリポジトリに置かず、次の3つのリポジトリから読みます。
@@ -77,7 +78,7 @@ https://kken78.github.io/hino-zaisei/
      - 財政指標：載せる9つの指標が10年そろう（抜けた年度があれば表示して止める）。財政比較分析表の当該団体の値が総括表の値と同じ（4指標）
 3. 実行すると、年度ごとの事業数と予算額の合計、柱ごとの予算額、検収の状況、年度の台帳の件数、当初予算の総額、構造化の層の行数と検算の結果を表示する。
 
-材料を新しい版にするときは、各リポジトリを `git pull` し、`inputs.lock.json` の各ファイルの commit（`git -C <リポジトリ> rev-parse HEAD`）と sha256（`shasum -a 256 <ファイル>`）を書き換えてから、手順2を行う。`inputs.lock.json` と `data.js` は同じコミットで直す。
+材料を新しい版にするときは、各リポジトリを `git pull` し、`inputs.lock.json` の各ファイルの commit（`git -C <リポジトリ> rev-parse HEAD`）と sha256（`shasum -a 256 <ファイル>`）を書き換えてから、手順2を行う。`inputs.lock.json` と `data.js` は同じコミットで直す。新しい年度や資料を画面に載せる PR では、`updates.tsv` の先頭（見出し行のすぐ下）に、date を空にして「〜を追加しました。」の形の行を足す（ポータルのトップの「更新情報」に出る。hino-portal DESIGN.md 2.6）。検収の状況の出し直しやデータの直しだけのときは足さない。
 
 ### 検収の状況を出し直すとき
 

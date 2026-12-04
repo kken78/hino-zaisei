@@ -10,3 +10,4 @@
 8. 増減は、負の値に △、正に印なし、向きは文言（増・減・同額）で示し、色を使わない（hino-portal DESIGN.md 3.3）。
 9. 町の予算のページの巡回は `tools/watch.py` と `.github/workflows/watch.yml`（README「町のページの巡回」）。巡回は見つけるだけで、データは変えない。新しい年度を取り込んだら `data/watch.tsv` にその年度の行を足す。
 10. `index.html` の `<!-- portal-shared:〈名前〉 start/end -->` の中（共通の部品）は手で変えない。変えるときは hino-portal の `shared/` の正本を先に変えてから写す（DESIGN.md ADR-1）。
+11. 資料・データを追加・更新する PR、ページを公開する PR、題や URL を変える PR では、`updates.tsv` の先頭に1行足す（date は空、text は「〜を追加しました。」の形）。画面の変更やデータの直しだけの PR では足さない。決まりは hino-portal の DESIGN.md 2.6。
