@@ -113,13 +113,11 @@ https://kken78.github.io/hino-zaisei/
 
 巡回は見つけるだけで、`data/totals-r<n>.json`・`data.js`・`inputs.lock.json` は変えません。Issue の本文の「次にやること」に、転記と検収の手順（附表は shiga-hino-plans、年度の対応は hino-ronten、予算の規模はこのリポジトリ）があります。新しい年度を取り込んだら、`data/watch.tsv` にその年度の2行（fuhyo・gaiyou。hino-town-docs の台帳の bytes・sha256・fetched を写す）を足します。巡回そのものに失敗したときは、ワークフローが失敗して「巡回に失敗した」Issue ができます。同じ内容の Issue が開いていれば作りません。手元では `python3 tools/watch.py` で確かめられます。定期実行は60日間コミットが無いと止まるため、`.github/workflows/keepalive.yml` が毎月1日に有効化し直します。
 
-## 残りの作業（2026-12-11 時点。事実だけを書く）
+## 残りの作業（2026-12-12 時点。事実だけを書く）
 
-- main に取り込んでいない作業ブランチが2つある。どちらも最後のコミットは 2026-11-12。
-  - `kessan-kansa`（main より3コミット先）：画面「決算と監査」（決算の内訳・健全化判断比率・監査の結果）と DESIGN.md ADR-8。hino-town-docs の版を bb08df7 に上げている。
-  - `iken-gikai`（kessan-kansa の3コミットを含め、main より10コミット先）：決算審査の議会での流れの表 `data/links/kessan-nagare.tsv`（38行）と、意見書を踏まえた質疑のやりとりの表 `data/links/iken-yaritori.tsv`（19行）、道具 `tools/build_links.py` と検査、DESIGN.md ADR-9（案）。2つの表の status は全行 candidate。
-- 依頼者が 2026-11-13 に、意見書に触れた質疑17のやりとりを意見書と見比べて当てた結果 `data/links/iken-yaritori-hantei-2026-11-13.tsv`（23行。当てた 20・載せない 3）が iken-gikai にあり、iken-yaritori.tsv の status には移っていない。
-- open の Issue と PR は0（2026-12-11 に GitHub の API で確認）。
+- 画面「決算と監査」の監査の結果には、照合が済んでいないため題と PDF だけの行が11本ある（材料の hino-town-docs bb08df7 の時点。DESIGN.md ADR-8）。2026-12-12 に hino-town-docs の main で試したところ、監査の台帳の行がすべて確認済みで、材料の版を上げると11本とも内容が出る。版を上げる作業はまだ行っていない。
+- 作業ブランチ `seiri-iken-gikai`（もとは `iken-gikai`。2026-11-12）：決算審査の議会での流れの表 `data/links/kessan-nagare.tsv`（38行）と、意見書を踏まえた質疑のやりとりの表 `data/links/iken-yaritori.tsv`（19行）、道具 `tools/build_links.py` と検査、DESIGN.md ADR-9（案）。ADR-9 は依頼者の確認が済むまで案で、main に取り込んでいない。依頼者が 2026-11-13 に当てた結果（`data/links/iken-yaritori-hantei-2026-11-13.tsv`、23行）は、このブランチで iken-yaritori.tsv の status に移した。kessan-nagare.tsv の38行は candidate のまま。
 
+## ライセンス
 
 コードは MIT License（[LICENSE](LICENSE)）。`data.js` の構造は CC BY 4.0（表示は https://github.com/kken78/hino-zaisei ）。転記した文字と数字は日野町の公表資料によるもので、このリポジトリのライセンスの対象外。
