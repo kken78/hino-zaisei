@@ -127,7 +127,7 @@ https://kken78.github.io/hino-zaisei/
 ## 残りの作業（2026-12-12 時点。事実だけを書く）
 
 - 材料の shiga-hino-plans は fb87d61 のまま。main（2026-12-12 の時点で 4aefbff）では、読むファイルのうち `data/sources_index.tsv`（附表以外の行の text_chars・text_method）と `data/plans/jisshi.json`（theme と系列の色の印を消したもの）が変わっている。試しに上げて作り直すと、`data.js` で変わるのは材料の版の行だけだった。上げるかどうかは決めていない。
-- 作業ブランチ `seiri-iken-gikai`（もとは `iken-gikai`。2026-11-12）：決算審査の議会での流れの表 `data/links/kessan-nagare.tsv`（38行）と、意見書を踏まえた質疑のやりとりの表 `data/links/iken-yaritori.tsv`（19行）、道具 `tools/build_links.py` と検査、DESIGN.md ADR-9（案）。ADR-9 は依頼者の確認が済むまで案で、main に取り込んでいない。依頼者が 2026-11-13 に当てた結果（`data/links/iken-yaritori-hantei-2026-11-13.tsv`、23行）は、このブランチで iken-yaritori.tsv の status に移した。kessan-nagare.tsv の38行は candidate のまま。
+- 作業ブランチ `seiri-iken-gikai`（もとは `iken-gikai`。2026-11-12）：決算審査の議会での流れの表 `data/links/kessan-nagare.tsv`（38行）と、意見書を踏まえた質疑のやりとりの表 `data/links/iken-yaritori.tsv`（19行）、道具 `tools/build_links.py` と検査、DESIGN.md ADR-9（案）。ADR-9 は依頼者の確認が済むまで案で、main に取り込んでいない。依頼者が 2026-11-13 に当てた結果（`data/links/iken-yaritori-hantei-2026-11-13.tsv`、23行）は、このブランチで iken-yaritori.tsv の status に移した。kessan-nagare.tsv の38行は、依頼者が 2026-12-12 に確認ページで見て、36行を confirmed にした。令和3年度の「提案の説明」「決算の説明」の2行は、依頼者の回答が「分からない」（ほかの年度との違いがあるかないか）で、candidate のまま。採決の段階の言葉（決算の議決の内容は「認定」であること。依頼者のメモ）も決まっていない。
 
 ## ライセンス
 
