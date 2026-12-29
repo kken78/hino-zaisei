@@ -147,3 +147,5 @@ https://kken78.github.io/hino-zaisei/
 ## ライセンス
 
 コードは MIT License（[LICENSE](LICENSE)）。`data.js` の構造は CC BY 4.0（表示は https://github.com/kken78/hino-zaisei ）。転記した文字と数字は日野町の公表資料によるもので、このリポジトリのライセンスの対象外。
+
+`data/links/` の対応の表は、hino-ronten から写したときの区分のままとする。from・to・method・where・status・reviewer・date・note（判定と注記）は CC BY 4.0。evidence・context・to_label と、note のうち原典から写した名称と「」で引いた文言は、会議録・計画・町の資料から転記した部分で、このリポジトリのライセンスの対象外。
