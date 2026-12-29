@@ -1,5 +1,5 @@
 {
-  "note": "tools/build_data.py が読む材料。各リポジトリを git pull したあとの HEAD で固定した（2026-11-06。附表の検収の完了と読みの注の版に上げた）。hino-town-docs は 2026-11-08 に構造化の層（data/struct/）を足し、data/sources.tsv も同じ commit に上げた（CI はリポジトリごとに commit を1つだけ取り出すため）。材料は、このリポジトリと同じフォルダに置いた各リポジトリから読む。2026-11-09 に hino-town-docs を c1e4382 に上げ、令和3〜8年度の補正予算の検収の台帳・原典の誤りの記録と、主な内容の行（hosei-maru.tsv。繰越明許費のみの回を確かめるため）を足した。 2026-11-12 に hino-town-docs を bb08df7 に上げ、「決算と監査」の画面のために、決算の内訳（kessan-uchiwake.tsv）とその原典の誤りの記録、監査の結果の報告・事項の表と検収の台帳、監査の結果の文字の層（data/text/kansa-*.txt。台帳の check が ok の80本）、令和3〜6年度の財政状況資料集の総括表の文字の層（注釈の字を確かめるため）を足した。 2026-12-12 に hino-town-docs を 7661b0e に上げた（監査の結果の検収の台帳で、照合が済んでいなかった11本の行が確認済みになったため。11本とも内容を出す）。hino-ronten も b52ba30 に上げた（読む2ファイルは前と同じ）。shiga-hino-plans は、読むファイルのうち data/sources_index.tsv と data/plans/jisshi.json が変わっているため、fb87d61 のままにした。",
+  "note": "tools/build_data.py が読む材料。各リポジトリを git pull したあとの HEAD で固定した（2026-11-06。附表の検収の完了と読みの注の版に上げた）。hino-town-docs は 2026-11-08 に構造化の層（data/struct/）を足し、data/sources.tsv も同じ commit に上げた（CI はリポジトリごとに commit を1つだけ取り出すため）。材料は、このリポジトリと同じフォルダに置いた各リポジトリから読む。2026-11-09 に hino-town-docs を c1e4382 に上げ、令和3〜8年度の補正予算の検収の台帳・原典の誤りの記録と、主な内容の行（hosei-maru.tsv。繰越明許費のみの回を確かめるため）を足した。 2026-11-12 に hino-town-docs を bb08df7 に上げ、「決算と監査」の画面のために、決算の内訳（kessan-uchiwake.tsv）とその原典の誤りの記録、監査の結果の報告・事項の表と検収の台帳、監査の結果の文字の層（data/text/kansa-*.txt。台帳の check が ok の80本）、令和3〜6年度の財政状況資料集の総括表の文字の層（注釈の字を確かめるため）を足した。 2026-12-12 に hino-town-docs を 7661b0e に上げた（監査の結果の検収の台帳で、照合が済んでいなかった11本の行が確認済みになったため。11本とも内容を出す）。hino-ronten も b52ba30 に上げた（読む2ファイルは前と同じ）。shiga-hino-plans は、読むファイルのうち data/sources_index.tsv と data/plans/jisshi.json が変わっているため、fb87d61 のままにした。 2026-12-30 に、附表の事業の年度をまたぐ対応の表（hino-ronten の links/fuhyo-years.tsv）を data/links/ に写し、inputs から copies に移した。copies は、このリポジトリに置いた写しの sha256 と、写しのもと（moto）を記録する（DESIGN.md ADR-10）。",
   "inputs": [
     {
       "repo": "kken78/shiga-hino-plans",
@@ -126,12 +126,6 @@
       "commit": "b52ba3097482844ddde5a2e5d5c0912a63306f99",
       "path": "links/fuhyo.tsv",
       "sha256": "a333b90117a570164c5160f556efcbe0ed44fa43742792512f42f4b5671f6955"
-    },
-    {
-      "repo": "kken78/hino-ronten",
-      "commit": "b52ba3097482844ddde5a2e5d5c0912a63306f99",
-      "path": "links/fuhyo-years.tsv",
-      "sha256": "a15e30d9e3624e381afe64aea4d6fac0924508ae243e1205ea5b5322e64cd2c7"
     },
     {
       "repo": "kken78/hino-town-docs",
@@ -798,6 +792,18 @@
       "commit": "7661b0ee02021c88280a8f964a2fe627fa1e6971",
       "path": "data/text/kansa-r7-20.txt",
       "sha256": "239c3789611a08d3db98b57476d88865978c23d9252fd333a664f431855a3d21"
+    }
+  ],
+  "copies": [
+    {
+      "path": "data/links/fuhyo-years.tsv",
+      "sha256": "a15e30d9e3624e381afe64aea4d6fac0924508ae243e1205ea5b5322e64cd2c7",
+      "moto": {
+        "repo": "kken78/hino-ronten",
+        "commit": "b52ba3097482844ddde5a2e5d5c0912a63306f99",
+        "path": "links/fuhyo-years.tsv",
+        "sha256": "a15e30d9e3624e381afe64aea4d6fac0924508ae243e1205ea5b5322e64cd2c7"
+      }
     }
   ]
 }
