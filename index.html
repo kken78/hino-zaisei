@@ -782,7 +782,7 @@ function chainHtml(it){
   }).join('');
   return '<h4>年度ごとの予算額' + (names.size > 1 ? '（名前が変わった事業。各年度の名前を併記）' : '') + '</h4>' +
     '<div class="table-wrap"><table class="chain"><thead><tr><th scope="col">年度</th><th scope="col">附表の事業名</th><th scope="col">柱</th><th scope="col">予算額（千円）</th><th scope="col">前年度との差（千円。△ は減）</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="src-note">「附表に無い」は、その年度の附表に載っていないことを示すもので、予算が無かったとは限りません。前の年度が附表に無いときは、差の欄を空けています。年度をまたぐ対応は、hino-ronten の対応表（links/fuhyo-years.tsv）で人が確かめたものです。</p>';
+    '<p class="src-note">「附表に無い」は、その年度の附表に載っていないことを示すもので、予算が無かったとは限りません。前の年度が附表に無いときは、差の欄を空けています。年度をまたぐ対応は、このページの対応表（data/links/fuhyo-years.tsv）で人が確かめたものです。</p>';
 }
 function itemHtml(it){
   const yr = Y[it.fy];
@@ -899,7 +899,7 @@ document.getElementById('srcList').innerHTML = YEARS.map(y => {
   return '<li>' + esc(y.label) + '：「<a href="' + esc(townPage(y)) + '" target="_blank" rel="noopener">' + esc(y.label) + '予算</a>」のページの附表「<a href="' + esc(S.url) + '" target="_blank" rel="noopener">' + esc(y.label) + 'に取り組む主な事業</a>」（PDF。' + nu(ymd(S.fetched)) + 'に取得）</li>';
 }).join('');
 const C = B.chains;
-document.getElementById('chainText').innerHTML = '同じ事業を年度をまたいでつなぐ対応は、hino-ronten の対応表（links/fuhyo-years.tsv）によります。つながりは ' + nu(fmt(C.name + C.manual) + '組') + '（事業名が同じもの ' + nu(fmt(C.name) + '組') + '、名前が変わった事業を両年度の概要を比べて人がつないだもの ' + nu(fmt(C.manual) + '組') + '）で、' +
+document.getElementById('chainText').innerHTML = '同じ事業を年度をまたいでつなぐ対応は、このページの対応表（data/links/fuhyo-years.tsv）によります。つながりは ' + nu(fmt(C.name + C.manual) + '組') + '（事業名が同じもの ' + nu(fmt(C.name) + '組') + '、名前が変わった事業を両年度の概要を比べて人がつないだもの ' + nu(fmt(C.manual) + '組') + '）で、' +
   nu(fmt(ALL.length) + '件') + 'の事業を ' + nu(fmt(C.n) + '本') + 'に束ねています。6年度すべてに載る事業は ' + nu(fmt(Object.values(CH).filter(c => Object.keys(c).length === YEARS.length).length) + '本') + '、1年度だけの事業は ' + nu(fmt(Object.values(CH).filter(c => Object.keys(c).length === 1).length) + '本') + 'です。';
 const L8 = ALL.filter(it => it.fy === B.plan.fy);
 const nLinked = L8.filter(it => it.jisshi && it.jisshi.length).length;
