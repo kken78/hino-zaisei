@@ -8,7 +8,6 @@
                     data/sources_index.tsv              原典の台帳（fuhyo-r<n> の行の url を使う）
                     data/plans/jisshi.json              実施計画（事業名を引く）
   hino-ronten       links/fuhyo.tsv                     附表（令和8年度）と実施計画の事業の対応（書式は LINK_SCHEMA.md）
-                    links/fuhyo-years.tsv               附表の事業の年度をまたぐ対応（LINK_SCHEMA.md「年度の台帳」）
   hino-town-docs    data/sources.tsv                    町の公開資料の台帳（yosan-r<n>-gaiyou の行で、当初予算の概要の
                                                         url・bytes・sha256 を確かめる）
                     data/struct/hosei-kai.tsv・hosei-shiryo.tsv・hosei-kan.tsv・hosei-kaikei.tsv・hosei-maru.tsv
@@ -22,12 +21,15 @@
                     data/text/kansa-*.txt                 監査の結果の文字の層（結果の文。台帳の check が ok の80本）
                     data/text/zaisei-r<n>-shiryoshu/01.tsv  財政状況資料集の総括表の文字（注釈 ※4・※6 の字を確かめる。令和3〜6年度）
 このリポジトリ   data/totals-r<n>.json                 当初予算の会計ごとの予算規模（原典から転記した正本）
+                 data/links/fuhyo-years.tsv            附表の事業の年度をまたぐ対応（hino-ronten の LINK_SCHEMA.md「年度の台帳」）。
+                                                       hino-ronten の表の写しで、続きはここに足す（inputs.lock.json の copies。DESIGN.md ADR-10）
 
 材料は、このリポジトリと同じフォルダにある各リポジトリ（例 ../shiga-hino-plans）から読む。
 別の場所にあるときは --src <フォルダ> で、各リポジトリを置いたフォルダを指定する。
 
 検算:
-  1. inputs.lock.json の sha256 と、いまのファイルが一致する
+  1. inputs.lock.json の sha256 と、いまのファイルが一致する（inputs はほかのリポジトリの材料、copies はこのリポジトリに置いた写し）。
+     写しは、写しのもと（moto）の sha256 とも比べ、もとと同じ字か、続きを足した版かを報告に出す
   2. 附表: 年度ごとに事業数が決まった数（EXPECTED_ITEMS）で、key が重複しない（項目の形も PLAN_SCHEMA §9 に合う）。
      柱の番号と名前が6年で同じ。年度ごとの予算額の合計を数え、報告に出す
   3. 検収の台帳: 全行の列が合い、checked が ✓ か空、✓ の reviewer が auto:pdftext・auto:ai か人。
@@ -40,7 +42,7 @@
      c. confirmed の node の行: jisshi.json にその key の事業があり、その name が to_label と同じ
      d. confirmed の none の行: to_label が「記載なし」
      e. 附表の各事業が、confirmed の node が1行以上か、confirmed の none が1行だけ
-  5. 年度の台帳（links/fuhyo-years.tsv）
+  5. 年度の台帳（data/links/fuhyo-years.tsv）
      a. 全行: from・to が fh:fuhyo-r<n>/<key> で from の年度が to の年度より前、method が name か manual、
         status が confirmed か rejected（candidate が残っていれば止める）
      b. confirmed の行: 両端の事業が附表にあり、from の事業名を正規化した値が context と同じ、to の事業名が to_label と同じ
@@ -125,6 +127,20 @@ for ent in lock['inputs']:
         errors.append(f"lock: {tag} の sha256 が違う（lock {ent['sha256'][:12]}… / いま {h[:12]}…。"
                       f"lock の commit は {ent['commit'][:7]}）")
     files[tag] = b.decode('utf-8')
+copy_report = []
+for ent in lock['copies']:                        # このリポジトリに置いた写し（DESIGN.md ADR-10）
+    tag, moto = ent['path'], ent['moto']
+    p = ROOT / tag
+    if not p.is_file():
+        errors.append(f'lock: 写し {tag} がない（{p}）')
+        continue
+    b = p.read_bytes()
+    h = hashlib.sha256(b).hexdigest()
+    if h != ent['sha256']:
+        errors.append(f"lock: 写し {tag} の sha256 が違う（lock {ent['sha256'][:12]}… / いま {h[:12]}…）")
+    copy_report.append(f"{tag}: 写しのもと {moto['repo']} {moto['commit'][:7]} の {moto['path']} と"
+                       + ('同じ字' if h == moto['sha256'] else '違う（続きを足した版）'))
+    files[tag] = b.decode('utf-8')
 if errors:
     fail_now()
 
@@ -134,7 +150,7 @@ ISSUES = {y: f'shiga-hino-plans/data/source_issues/fuhyo-r{y}.tsv' for y in YEAR
 SINDEX = 'shiga-hino-plans/data/sources_index.tsv'
 JISSHI = f'shiga-hino-plans/data/plans/{PLAN_ID}.json'
 LINKS = 'hino-ronten/links/fuhyo.tsv'
-LINKS_Y = 'hino-ronten/links/fuhyo-years.tsv'
+LINKS_Y = 'data/links/fuhyo-years.tsv'            # このリポジトリの中の写し
 TOWN = 'hino-town-docs/data/sources.tsv'
 for tag in (*FUHYO.values(), *AUDIT.values(), *ISSUES.values(), SINDEX, JISSHI, LINKS, LINKS_Y, TOWN):
     if tag not in files:
@@ -1261,6 +1277,9 @@ js += [']};', '']
 # 報告 ---------------------------------------------------------------------------
 fmt = lambda n: f'{n:,}'
 print(f'材料: {len(lock["inputs"])}ファイルとも sha256 が inputs.lock.json と一致')
+print(f'写し: {len(copy_report)}ファイルとも sha256 が inputs.lock.json と一致')
+for x in copy_report:
+    print('  ' + x)
 print('附表（事業数・予算額の合計・新規・拡充）:')
 for y in YEARS:
     its = [it for _, it in items[y]]
