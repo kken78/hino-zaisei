@@ -14,17 +14,19 @@ https://kken78.github.io/hino-zaisei/
 |---|---|
 | `index.html` | 画面。`data.js` を読むだけで、外部の CSS・JavaScript・フォントは読み込まない |
 | `DESIGN.md` | 画面の設計の決定（ADR） |
-| `inputs.lock.json` | 材料のファイルごとの、リポジトリ・コミット・パス・sha256（3リポジトリ・133ファイル） |
+| `inputs.lock.json` | 材料のファイルごとの、リポジトリ・コミット・パス・sha256（`inputs`。3リポジトリ・132ファイル）と、このリポジトリに置いた写しの sha256 と写しのもと（`copies`。`data/links/fuhyo-years.tsv` の1ファイル） |
 | `data/totals-r3.json` 〜 `data/totals-r8.json` | 各年度の当初予算の会計ごとの予算規模（千円）。各年度の「当初予算の概要」の「予算の規模」の表から転記した正本で、出典の URL・バイト数・sha256・ページ・取得日と、hino-town-docs の台帳の id（`docs_id`）も持つ |
 | `data.js` | 材料から作る画面用のファイル。直接編集しない |
 | `tools/build_data.py` | 材料を検算して `data.js` を作る（標準ライブラリのみ） |
 | `og.png`・`assets/og.svg` | OGP 画像（1200×630）と、その編集元 |
 | `updates.tsv` | ポータルのトップの「更新情報」に出す行（hino-portal DESIGN.md 2.6） |
+| `data/links/fuhyo-years.tsv` | 附表の事業の年度をまたぐ対応の台帳（818行）。hino-ronten の同じ名前の表の写しで、`tools/build_data.py` が読む（下の「hino-ronten から写した対応の表」。DESIGN.md ADR-10） |
+| `data/links/gian-yosan.tsv`・`hosei-fuhyo.tsv` | 予算の議案と補正予算の回の対応（115行）と、補正予算の主な内容と附表の事業の対応（201行）。hino-ronten の同じ名前の表の写しで、画面には使っていない（同上） |
 | `data/links/kessan-nagare.tsv`・`iken-yaritori.tsv`・`inputs.json` | 決算審査の議会での流れと、決算審査の意見書を踏まえた質疑のやりとりのつなぎの表（候補。DESIGN.md ADR-9）と、読んだ材料の版。画面にはまだ使っていない |
 | `tools/build_links.py`・`tools/test_build_links.py` | つなぎの表の候補を作り、確かめる道具と、その検査（下の「決算審査の流れと意見書を踏まえた質疑のやりとり（候補）」） |
 | `tools/watch.py`・`data/watch.tsv` | 町の予算のページの巡回（下の「町のページの巡回」）と、使っている原典12件（各年度の当初予算の概要・附表）の URL・bytes・sha256 |
 
-附表の材料はこのリポジトリに置かず、次の3つのリポジトリから読みます。
+附表の材料は、年度をまたぐ対応の台帳（`data/links/fuhyo-years.tsv`）のほかはこのリポジトリに置かず、次の3つのリポジトリから読みます。
 
 | リポジトリ | ファイル | 中身 |
 |---|---|---|
@@ -34,7 +36,6 @@ https://kken78.github.io/hino-zaisei/
 | | `data/sources_index.tsv` | 原典の台帳（fuhyo-r3〜r8 の行の PDF の URL を使う） |
 | | `data/plans/jisshi.json` | 第6次日野町総合計画 実施計画（事業名を引く） |
 | [hino-ronten](https://github.com/kken78/hino-ronten) | `links/fuhyo.tsv` | 令和8年度の附表の事業と実施計画の事業の対応の台帳（書式は LINK_SCHEMA.md） |
-| | `links/fuhyo-years.tsv` | 附表の事業の年度をまたぐ対応の台帳（LINK_SCHEMA.md「年度の台帳」、DESIGN.md ADR-33） |
 | [hino-town-docs](https://github.com/kken78/hino-town-docs) | `data/sources.tsv` | 町の公開資料の台帳（`yosan-r3-gaiyou` 〜 `yosan-r8-gaiyou` の行で、当初予算の概要の URL・バイト数・sha256 を確かめる。補正予算の概要・決算審査意見書・財政状況資料集の題と URL を引く） |
 | | `data/struct/hosei-kai.tsv`・`hosei-shiryo.tsv` | 補正予算の回（年度・会計・号、前の回）と、回と資料のページの対応（書式は DOCS_SCHEMA.md §13.6） |
 | | `data/struct/hosei-kan.tsv` | 補正予算の款の表の行（歳入合計の行を使い、款の和などの検算に全部の行を使う） |
@@ -49,6 +50,20 @@ https://kken78.github.io/hino-zaisei/
 | | `data/text/zaisei-r3-shiryoshu/01.tsv` 〜 `zaisei-r6-shiryoshu/01.tsv` | 財政状況資料集の総括表の文字。注釈 ※4・※6 の字が各年度にあることを確かめる |
 | | `data/struct/issues/yosan-r5-hosei-02.tsv`・`yosan-r6-hosei-09.tsv`・`yosan-r7-hosei-09.tsv`・`yosan-r8-hosei-06-tsuika.tsv` | 補正予算の原典の誤りの記録（§13.11）。検算で合わない値を、ここに「原典のまま持つ」とされた行のものに限って通す（DESIGN.md ADR-6） |
 
+## hino-ronten から写した対応の表
+
+いくつもの資料をまたぐ対応の表3つを、[hino-ronten](https://github.com/kken78/hino-ronten)（b52ba30）の `links/` から、同じ名前で、字を変えずに `data/links/` に写しました（DESIGN.md ADR-10）。列とキーの形は、hino-ronten の LINK_SCHEMA.md にあります。
+
+| ファイル | 中身 | 行の数（status ごと） | 使う所 |
+|---|---|---|---|
+| `fuhyo-years.tsv` | 附表の事業の年度をまたぐ対応（LINK_SCHEMA.md「年度の台帳」） | 818行（confirmed 818） | `tools/build_data.py` |
+| `gian-yosan.tsv` | 予算の議案と補正予算の回の対応（同「議案と回の台帳」） | 115行（confirmed 24・candidate 91） | 論点ノート（[hino-context](https://github.com/kken78/hino-context)）が読むために置く。`tools/build_data.py` は読まない |
+| `hosei-fuhyo.tsv` | 補正予算の主な内容と附表の事業の対応（同「○の行と附表の台帳」） | 201行（confirmed 42・candidate 159） | 同上 |
+
+- hino-ronten は作業を閉じているので、続き（新しい年度の行など）は、このリポジトリの表に足します。hino-ronten の表は消さずに残します。
+- `gian-yosan.tsv` と `hosei-fuhyo.tsv` の candidate の行は、題や名前の字の一致で処理が作った行です。人が1行ずつ判定する形にはせず、使う側は「機械で付けた対応」として使います。confirmed の行は、確定のまま使います。
+- 令和8年度の附表の事業と実施計画の事業の対応の台帳（hino-ronten の `links/fuhyo.tsv`）は写していません。いままでどおり hino-ronten から読みます。
+
 ## 共通の部品
 
 `index.html` の共通の見出し・分野のナビ・ページの一覧・フッターと、その CSS は、[hino-portal](https://github.com/kken78/hino-portal) の `shared/` の正本の写しで、`<!-- portal-shared:〈名前〉 start/end -->` で囲んでいます（DESIGN.md ADR-1）。正本と同じかと文字の大きさ（hino-portal DESIGN.md 5.2、DESIGN.md ADR-3）は `python3 ../hino-portal/shared/check.py --fonts index.html` で、幅 360px と 1024px での文字の実寸と横のはみ出しは `node ../hino-portal/shared/check_mobile.mjs index.html`（Playwright が要る。置き方は hino-portal の shared/README.md）で確かめ、GitHub Actions（`check.yml`）でも確かめます。
@@ -58,7 +73,7 @@ https://kken78.github.io/hino-zaisei/
 1. このリポジトリと同じフォルダに、shiga-hino-plans・hino-ronten・hino-town-docs を置く（例 `~/GitHub/hino-zaisei` と `~/GitHub/shiga-hino-plans`・`~/GitHub/hino-ronten`・`~/GitHub/hino-town-docs`）。
    各リポジトリは `inputs.lock.json` の commit の版にする（`git -C ../shiga-hino-plans checkout <commit>` など）。別の場所に置いたときは、次の手順で `--src <フォルダ>` を付ける。
 2. `python3 tools/build_data.py` を実行する。次の検算がすべて合ったときだけ `data.js` が書き出される。合わなければ、合わない行を表示して終了コード 1 で止まる。
-   - 材料の sha256 が `inputs.lock.json` と一致する
+   - 材料の sha256 が `inputs.lock.json` の `inputs` と一致する。このリポジトリに置いた写し（`data/links/fuhyo-years.tsv`）の sha256 が、`copies` と一致する。写しがもとの hino-ronten の表と同じ字か、続きを足した版かを表示する
    - 附表：年度ごとの事業数が 155・166・168・177・184・181 件で、key が重複しない。柱の番号と名前が6年で同じ。年度ごとの予算額の合計を数えて表示する
    - 検収の台帳：全行の checked が ✓ か空で、✓ でない行の note が PLAN_SCHEMA §11.3 の理由の表にある。照合の状況（対象・済み・内訳・済んでいないものと理由・人の抜き取り）を、shiga-hino-plans の計画ページと同じ数え方（PLAN_SCHEMA §11.2）で数える
    - 段3の台帳：status が決まった語彙（未判断・ダッシュボードで対応・原典どおり掲載・原典どおり掲載(注記)・対象外）のどれか。未判断の件数を数える
@@ -68,7 +83,7 @@ https://kken78.github.io/hino-zaisei/
      - confirmed の node の行の事業が jisshi.json にあり、事業名が to_label と同じ
      - confirmed の none の行の to_label が「記載なし」
      - 附表の各事業が、confirmed の node が1行以上か、confirmed の none が1行だけ
-   - 年度の台帳 `links/fuhyo-years.tsv`
+   - 年度の台帳 `data/links/fuhyo-years.tsv`（このリポジトリの中の写し）
      - 全行の from・to が `fh:fuhyo-r<n>/<key>` で、from の年度が to の年度より前。method が name か manual、status が confirmed か rejected（candidate が残っていれば止める）
      - confirmed の行の両端が附表にあり、from の事業名を正規化した値が context と同じ、to の事業名が to_label と同じ
      - 1つの事業から同じ年度へのつながりは1つだけ、同じ年度から1つの事業へのつながりも1つだけ。つないで束ねた1本の中に、同じ年度の事業が2つ無い
@@ -88,7 +103,7 @@ https://kken78.github.io/hino-zaisei/
      - 監査の結果：台帳の kansa の行（令和3〜7年度）ごとに1件。check が ok の本は報告の表にあり、報告と事項の値が検収の台帳と同じ。検収の済んでいない行のある本は、題と PDF だけにする。結果の文をつないだ字が文字の層の字と同じで、団体の監査は「イ．指摘事項」の後ろの字が報告の表の指摘事項と同じ
 3. 実行すると、年度ごとの事業数と予算額の合計、柱ごとの予算額、検収の状況、年度の台帳の件数、当初予算の総額、構造化の層の行数と検算の結果を表示する。
 
-材料を新しい版にするときは、各リポジトリを `git pull` し、`inputs.lock.json` の各ファイルの commit（`git -C <リポジトリ> rev-parse HEAD`）と sha256（`shasum -a 256 <ファイル>`）を書き換えてから、手順2を行う。`inputs.lock.json` と `data.js` は同じコミットで直す。新しい年度や資料を画面に載せる PR では、`updates.tsv` の先頭（見出し行のすぐ下）に、date を空にして「〜を追加しました。」の形の行を足す（ポータルのトップの「更新情報」に出る。hino-portal DESIGN.md 2.6）。検収の状況の出し直しやデータの直しだけのときは足さない。
+材料を新しい版にするときは、各リポジトリを `git pull` し、`inputs.lock.json` の各ファイルの commit（`git -C <リポジトリ> rev-parse HEAD`）と sha256（`shasum -a 256 <ファイル>`）を書き換えてから、手順2を行う。`inputs.lock.json` と `data.js` は同じコミットで直す。`data/links/fuhyo-years.tsv` に行を足したときは、`copies` の sha256 をその表の値に書き換え、表・`inputs.lock.json`・`data.js` を同じコミットで直す（写しのもとを書いた `moto` は変えない）。新しい年度や資料を画面に載せる PR では、`updates.tsv` の先頭（見出し行のすぐ下）に、date を空にして「〜を追加しました。」の形の行を足す（ポータルのトップの「更新情報」に出る。hino-portal DESIGN.md 2.6）。検収の状況の出し直しやデータの直しだけのときは足さない。
 
 ### 検収の状況を出し直すとき
 
@@ -122,7 +137,7 @@ https://kken78.github.io/hino-zaisei/
 | 差し替え | `data/watch.tsv` の12件の PDF に HEAD を送り、Content-Length が bytes と同じで Last-Modified が取得日より後でなければ変更なし。それ以外は GET して sha256 を比べる |
 | 取れない | 404 など。または、年度のページからその PDF へのリンクが無くなった |
 
-巡回は見つけるだけで、`data/totals-r<n>.json`・`data.js`・`inputs.lock.json` は変えません。Issue の本文の「次にやること」に、転記と検収の手順（附表は shiga-hino-plans、年度の対応は hino-ronten、予算の規模はこのリポジトリ）があります。新しい年度を取り込んだら、`data/watch.tsv` にその年度の2行（fuhyo・gaiyou。hino-town-docs の台帳の bytes・sha256・fetched を写す）を足します。巡回そのものに失敗したときは、ワークフローが失敗して「巡回に失敗した」Issue ができます。同じ内容の Issue が開いていれば作りません。手元では `python3 tools/watch.py` で確かめられます。定期実行は60日間コミットが無いと止まるため、`.github/workflows/keepalive.yml` が毎月1日に有効化し直します。
+巡回は見つけるだけで、`data/totals-r<n>.json`・`data.js`・`inputs.lock.json` は変えません。Issue の本文の「次にやること」に、転記と検収の手順（附表は shiga-hino-plans、年度の対応と予算の規模はこのリポジトリ）があります。新しい年度を取り込んだら、`data/watch.tsv` にその年度の2行（fuhyo・gaiyou。hino-town-docs の台帳の bytes・sha256・fetched を写す）を足します。巡回そのものに失敗したときは、ワークフローが失敗して「巡回に失敗した」Issue ができます。同じ内容の Issue が開いていれば作りません。手元では `python3 tools/watch.py` で確かめられます。定期実行は60日間コミットが無いと止まるため、`.github/workflows/keepalive.yml` が毎月1日に有効化し直します。
 
 ## 残りの作業（2026-12-12 時点。事実だけを書く）
 

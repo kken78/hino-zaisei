@@ -262,3 +262,33 @@ hino-zaisei（予算と決算 町の財政。2026-11-10 まではリポジトリ
 あとで別のリポジトリ（論点ノート）へ移すとき
 
 - 2つの表は、会議録を sid、意見を hino-town-docs の意見の表のキーで指し、このリポジトリの data.js に依らない。道具も標準ライブラリだけで、材料のパスを引数で受ける。移すときは表と道具と inputs.json をそのまま移し、人の印も保てる。
+
+### ADR-10 資料をまたぐ対応の表を hino-ronten から写し、続きをこのリポジトリに足す
+
+決定 2026-12-28（続きを足す場所と、candidate の行の使い方。依頼者の決定）、2026-12-30（写しを置き、読む先を変えること。依頼者の了承）。
+
+決めたこと
+
+- 次の3つの表を `data/links/` に置く。もとは hino-ronten（b52ba30）の `links/` の同じ名前の表で、字を変えずに写した。列とキーの形は、hino-ronten の LINK_SCHEMA.md による。
+
+| 表 | 中身 | 行の数 | もとの表の sha256 |
+|---|---|---|---|
+| `fuhyo-years.tsv` | 附表の事業の年度をまたぐ対応 | 818行（confirmed 818） | `a15e30d9e3624e381afe64aea4d6fac0924508ae243e1205ea5b5322e64cd2c7` |
+| `gian-yosan.tsv` | 予算の議案と補正予算の回の対応 | 115行（confirmed 24・candidate 91） | `975c40429f12b6936104629f3d6994539bae8cb10c249620119f17f024f52a09` |
+| `hosei-fuhyo.tsv` | 補正予算の主な内容と附表の事業の対応 | 201行（confirmed 42・candidate 159） | `267d02d963efa2dfae7322d5f6261ed3f1b72ec0d71b5ef3fcd0d3f9decaed8d` |
+
+- hino-ronten は作業を閉じているので、続き（新しい年度の行など）は、このリポジトリの表に足す。hino-ronten の表は消さない。
+- `fuhyo-years.tsv` は、`tools/build_data.py` がこのリポジトリの写しから読む。
+- `gian-yosan.tsv` と `hosei-fuhyo.tsv` は、いまは `tools/build_data.py` が読まない。論点ノート（hino-context）が読むために置く。
+- status が candidate の行は、題や名前の字の一致で処理が作った行である。人が1行ずつ判定する形にはせず、使う側は「機械で付けた対応」として使う。confirmed の行は、確定のまま使う。
+- 令和8年度の附表の事業と実施計画の事業の対応の表（hino-ronten の `links/fuhyo.tsv`）は、今回は動かさない。`tools/build_data.py` は、いままでどおり hino-ronten から読む。
+
+版の持ち方
+
+- `inputs.lock.json` の `inputs` は、ほかのリポジトリから読む材料だけにし、`fuhyo-years.tsv` の項目は `copies` に移す。`copies` の項目は、写しの `path` と `sha256` と、写しのもと `moto`（リポジトリ・コミット・パス・sha256）を持つ。
+- `tools/build_data.py` は、写しの sha256 が `copies` の `sha256` と違えば、ほかの材料と同じく止める。`moto` の sha256 とも比べ、もとと同じ字か、続きを足した版かを表示する。
+- 行を足したときは、`copies` の `sha256` だけを書き換え、`moto` は変えない。
+
+結果
+
+- 読む先を変えても、作り直した `data.js` は前と同じ字だった。
